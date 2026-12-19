@@ -470,6 +470,7 @@
 
     // "Add to calendar": downloads a .ics file for Apple, Google or Outlook
     const parseTime = (t) => {
+      if (/midnight/i.test(t || "")) return [23, 59];
       const m = /(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i.exec(t || "");
       if (!m) return null;
       let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12;
